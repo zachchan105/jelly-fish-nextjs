@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Bebas_Neue, Nunito, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import AppWalletProvider from "@/components/AppWalletProvider";
-import { Toaster } from "@/components/ui/toaster"
+import { Toaster } from "@/components/ui/toaster";
 import GoogleAdsense from "@/components/GoogleAdsense";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const bebasNeue = Bebas_Neue({
+  weight: "400",
+  variable: "--font-bebas",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const nunito = Nunito({
+  variable: "--font-nunito",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -19,12 +27,14 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL("https://jelly-fish-nextjs.vercel.app"),
   title: "Jelly Fish Coin | Made by the Jelly Gang on Solana",
-  description: "Dive into Jelly Fish Coin, the vibrant cryptocurrency platform created by the Jelly Gang and powered by the Solana blockchain. Join the movement today!",
+  description:
+    "Dive into Jelly Fish Coin, the vibrant cryptocurrency platform created by the Jelly Gang and powered by the Solana blockchain. Join the movement today!",
   openGraph: {
     type: "website",
     url: "https://jelly-fish-nextjs.vercel.app",
     title: "Jelly Fish Coin | Made by the Jelly Gang on Solana",
-    description: "Jelly Fish Coin is a vibrant cryptocurrency platform built by the Jelly Gang on the Solana blockchain. Be part of a thriving community and explore innovative crypto solutions.",
+    description:
+      "Jelly Fish Coin is a vibrant cryptocurrency platform built by the Jelly Gang on the Solana blockchain.",
     images: [
       {
         url: "/opengraph-image.jpg",
@@ -36,9 +46,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    //site: "@jellyfishcoin", // Replace with the official Twitter handle
     title: "Jelly Fish Coin | Made by the Jelly Gang on Solana",
-    description: "Join the Jelly Gang and explore Jelly Fish Coin, a community-driven token powered by the Solana blockchain. Dive into the vibrant world of crypto innovation.",
+    description:
+      "Join the Jelly Gang and explore Jelly Fish Coin, a community-driven token powered by the Solana blockchain.",
     images: [
       {
         url: "/opengraph-image.jpg",
@@ -48,7 +58,6 @@ export const metadata: Metadata = {
   },
 };
 
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -57,7 +66,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${bebasNeue.variable} ${nunito.variable} ${geistMono.variable} antialiased`}
       >
         <ThemeProvider
           attribute="class"
@@ -65,9 +74,7 @@ export default function RootLayout({
           enableSystem={false}
           disableTransitionOnChange
         >
-          <AppWalletProvider>
-            {children}
-          </AppWalletProvider>
+          <AppWalletProvider>{children}</AppWalletProvider>
           <Toaster />
         </ThemeProvider>
       </body>
